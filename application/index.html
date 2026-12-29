@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Suivi de demandes (test)</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+      label { display: block; margin-top: 0.75rem; }
+      input { font: inherit; padding: 0.4rem; width: 100%; box-sizing: border-box; }
+      button { font: inherit; padding: 0.4rem 0.8rem; margin-top: 0.75rem; }
+      [hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <h1>Suivi de demandes</h1>
+    <p id="message" role="status">Connectez-vous ou créez un compte.</p>
+    <form id="compte">
+      <label>Adresse e-mail <input id="email" type="email" required /></label>
+      <label>Mot de passe <input id="passe" type="password" minlength="8" required /></label>
+      <button id="connexion">Se connecter</button>
+      <button id="inscription" type="button">Créer un compte</button>
+    </form>
+    <section id="espace" hidden>
+      <form id="ajout">
+        <label>Nouvelle demande <input id="titre" maxlength="200" required /></label>
+        <button>Ajouter</button>
+      </form>
+      <ul id="liste"></ul>
+      <button id="sortie">Se déconnecter</button>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
